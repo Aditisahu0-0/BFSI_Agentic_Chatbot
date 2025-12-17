@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: tata-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/tata_capital.db:/app/tata_capital.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: tata-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
